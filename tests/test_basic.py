@@ -1,11 +1,11 @@
-"""Tests for ContentFlow v1.2.0."""
+"""Tests for ContentFlow v1.3.0."""
 
 import pytest
 
 
 def test_version():
     import contentflow
-    assert contentflow.__version__ == "1.2.0"
+    assert contentflow.__version__ == "1.3.0"
 
 
 def test_all_exports():
