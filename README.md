@@ -43,6 +43,43 @@ print(copy)
 | `batch_generate()` | Generate content for multiple topics at once |
 | **AI mode** | Optional HuggingFace Inference API (flan-t5-large) |
 | **Offline mode** | 100% offline with 50+ curated templates |
+| **🤖 ML Engagement Predictor** | GBM model predicts engagement score (0-100) across 5 platforms — lazy-loaded from HuggingFace Hub, R²=0.69, 50K samples |
+
+## 🤖 ML Engagement Predictor (v1.3.0)
+
+GBM model trained on 50,000 simulated content records across 5 social platforms.
+Predicts engagement score (0-100) based on platform, content type, word count, hashtags, and posting time.
+
+```python
+from contentflow.ml_model import EngagementModelLoader
+
+loader = EngagementModelLoader()
+
+result = loader.predict(
+    platform="instagram",
+    content_type="reel",
+    word_count=120,
+    has_hashtag=True,
+    has_emoji=True,
+    post_hour=19,
+    has_cta=True,
+)
+print(result)
+# {'engagement_score': 68.4, 'tier': 'high', 'platform': 'instagram',
+#  'content_type': 'reel', 'source': 'ml_onnx'}
+
+# Compare platforms for same content
+for platform in ["instagram", "linkedin", "tiktok"]:
+    r = loader.predict(platform=platform, content_type="video", post_hour=18)
+    print(f"{platform:12s} → score: {r['engagement_score']:5.1f}  tier: {r['tier']}")
+```
+
+**Model details:**
+- Features: platform, content_type, word_count, has_hashtag, has_emoji, post_hour, has_cta
+- Algorithm: GradientBoostingRegressor (sklearn → ONNX)
+- R²: **0.6920** | 50K training samples
+- Model: [`teyfikoz/contentflow-engagement-model`](https://huggingface.co/teyfikoz/contentflow-engagement-model)
+- Lazy-loaded on first call → cached at `~/.cache/contentflow/`
 
 ---
 
