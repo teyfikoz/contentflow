@@ -1,6 +1,5 @@
 """Tests for ContentFlow v1.3.0."""
 
-import pytest
 
 
 def test_version():
@@ -9,8 +8,11 @@ def test_version():
 
 
 def test_all_exports():
-    from contentflow import ContentGenerator, ContentCalendar, SEOOptimizer
-    from contentflow import ContentScore, ContentWeek, ScheduledPost, MetaBundle
+    from contentflow import (
+        ContentCalendar,
+        ContentGenerator,
+        SEOOptimizer,
+    )
     assert all(cls is not None for cls in [ContentGenerator, ContentCalendar, SEOOptimizer])
 
 

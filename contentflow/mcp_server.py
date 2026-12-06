@@ -5,8 +5,12 @@ from typing import Optional
 
 from mcp.server.fastmcp import FastMCP
 
-from . import ContentGenerator, ContentCalendar, SEOOptimizer, __version__
-from .schemas import GeneratedContentSchema, MetaBundleSchema, ContentCalendarSchema, ABVariantSchema
+from . import ContentCalendar, ContentGenerator, SEOOptimizer, __version__
+from .schemas import (
+    ABVariantSchema,
+    GeneratedContentSchema,
+    MetaBundleSchema,
+)
 
 mcp = FastMCP(
     "ContentFlow",
@@ -41,7 +45,7 @@ def generate_content(
     """
     try:
         content = _gen.generate(topic, platform=platform, tone=tone)
-        score = _gen.score_content(content, platform=platform)
+        _gen.score_content(content, platform=platform)
         return GeneratedContentSchema(
             topic=topic,
             platform=platform,
