@@ -4,7 +4,7 @@
 
 def test_version():
     import contentflow
-    assert contentflow.__version__ == "1.3.0"
+    assert contentflow.__version__ == "1.3.1"
 
 
 def test_all_exports():

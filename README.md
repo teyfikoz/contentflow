@@ -49,6 +49,8 @@ print(copy)
 
 GBM model trained on 50,000 simulated content records across 5 social platforms.
 Predicts engagement score (0-100) based on platform, content type, word count, hashtags, and posting time.
+The ONNX model needs `onnxruntime` and `huggingface_hub` (downloaded on first use); without them
+`predict()` falls back to a rule-based score (`'source': 'rule_based'`).
 
 ```python
 from contentflow.ml_model import EngagementModelLoader
@@ -65,8 +67,8 @@ result = loader.predict(
     has_cta=True,
 )
 print(result)
-# {'engagement_score': 68.4, 'tier': 'high', 'platform': 'instagram',
-#  'content_type': 'reel', 'source': 'ml_onnx'}
+# {'engagement_score': 75.0, 'source': 'ml_onnx', 'tier': 'viral',
+#  'platform': 'instagram', 'content_type': 'reel'}
 
 # Compare platforms for same content
 for platform in ["instagram", "linkedin", "tiktok"]:
@@ -146,6 +148,7 @@ print(f"Overall:      {score.overall:.0%}")
 
 ### AI Mode (HuggingFace)
 
+<!-- readme-test: skip -->
 ```python
 import os
 os.environ["HF_API_TOKEN"] = "hf_your_token_here"

@@ -91,7 +91,7 @@ class EngagementModelLoader:
                            float(has_hashtag), float(has_emoji),
                            float(post_hour > 0 and post_hour < 24),  # has_question proxy
                            float(post_hour), float(has_cta)]], dtype=np.float32)
-            score = float(self._session.run(None, {"float_input": X})[0][0])
+            score = float(np.asarray(self._session.run(None, {"float_input": X})[0]).ravel()[0])
             score = max(0.0, min(100.0, score))
             result = {"engagement_score": round(score, 1), "source": "ml_onnx"}
 
